@@ -225,7 +225,7 @@ export function InsightsPage() {
         tags={[...JOURNAL_CATEGORIES]}
       />
       <Room floor="LIB" label="Editor’s pick" heading="INT. HAUS — LIBRARY — EDITOR’S PICK">
-        <Link to={`/blogs/${featured.slug}`} className="journal-featured tilt" data-cursor="Read">
+        <Link to={`/blogs/${featured.slug}`} className="journal-featured" data-cursor="Read">
           <div className="tile-media">
             <Img name={featured.image} sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
@@ -244,7 +244,7 @@ export function InsightsPage() {
         <ul className="tiles">
           {rest.map((a) => (
             <Reveal as="li" key={a.slug} className="tile">
-              <Link to={`/blogs/${a.slug}`} data-cursor="Read" className="tilt">
+              <Link to={`/blogs/${a.slug}`} data-cursor="Read">
                 <div className="tile-media">
                   <Img name={a.image} sizes="(min-width: 1024px) 33vw, 100vw" />
                 </div>

@@ -104,7 +104,7 @@ export function StoryFloor() {
   );
 }
 
-/** FLOOR 08 — the screening room. The poster flips upright as you arrive; the film streams from its host. */
+/** FLOOR 08 — the screening room. The poster develops as you arrive; the film streams from its host. */
 export function ScreeningFloor() {
   return (
     <Room floor="08" label="Screening room" heading="INT. HAUS — FLOOR 08 — SCREENING ROOM" id="showreel" tone="room">

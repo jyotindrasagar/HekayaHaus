@@ -627,7 +627,7 @@
   min-height: 100vh;
 }
 
-/* ============ Cursor + tilt (desktop only) ============ */
+/* ============ Cursor (desktop only) ============ */
 .cursor {
   position: fixed;
   top: 0;
@@ -691,21 +691,9 @@
 .cursor.is-hidden span {
   opacity: 0;
 }
-.tilt {
-  --rx: 0deg;
-  --ry: 0deg;
-  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.6s var(--ease);
-}
-.tilt.is-tilting {
-  transition: transform 0.12s linear;
-}
 @media (prefers-reduced-motion: reduce), (pointer: coarse) {
   .cursor {
     display: none;
-  }
-  .tilt {
-    transform: none !important;
   }
 }
 

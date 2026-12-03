@@ -44,9 +44,10 @@ function glowTexture() {
   c.width = c.height = 128;
   const g = c.getContext('2d')!;
   const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(233,200,143,1)');
-  grad.addColorStop(0.25, 'rgba(233,200,143,0.55)');
-  grad.addColorStop(1, 'rgba(233,200,143,0)');
+  // Near-gaussian falloff so the glow never shows an edge.
+  [[0, 1], [0.12, 0.62], [0.28, 0.26], [0.48, 0.09], [0.7, 0.025], [1, 0]].forEach(([o, a]) =>
+    grad.addColorStop(o, `rgba(233,200,143,${a})`),
+  );
   g.fillStyle = grad;
   g.fillRect(0, 0, 128, 128);
   const t = new THREE.CanvasTexture(c);
@@ -66,12 +67,14 @@ function Sky() {
           uniform vec3 uInk; uniform vec3 uRoom; uniform vec3 uSun; varying vec2 vUv;
           void main(){
             float h = vUv.y;
-            vec3 col = mix(uRoom * 1.15, uInk, smoothstep(0.32, 0.85, h));
-            float haze = smoothstep(0.55, 0.18, h) * 0.38;
-            col = mix(col, uSun * 0.55, haze);
-            vec2 sp = vec2(0.24, 0.3);
-            float d = distance(vec2(vUv.x * 1.6, vUv.y), vec2(sp.x * 1.6, sp.y));
-            col += uSun * (0.55 * exp(-d * 9.0) + 0.18 * exp(-d * 2.6));
+            vec3 col = mix(uRoom, uInk * 0.85, smoothstep(0.3, 0.9, h));
+            float haze = smoothstep(0.6, 0.22, h) * 0.3;
+            col = mix(col, uSun * 0.42, haze);
+            vec2 sp = vec2(0.3, 0.34);
+            float d = distance(vec2(vUv.x * 2.0, vUv.y), vec2(sp.x * 2.0, sp.y));
+            col += uSun * (0.32 * exp(-d * 7.0) + 0.12 * exp(-d * 2.2));
+            // a little dither so the gradient never bands
+            col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
             gl_FragColor = vec4(col, 1.0);
           }`,
       }),
@@ -82,6 +85,51 @@ function Sky() {
     <mesh position={[0, 8, -60]} material={mat}>
       <planeGeometry args={[220, 70]} />
     </mesh>
+  );
+}
+
+/** Warm atmospheric haze hanging low between the layers of the city (depth, not a shape). */
+function Haze() {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uSun: { value: SUN }, uK: { value: 0.06 } },
+        vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: /* glsl */ `
+          uniform vec3 uSun; uniform float uK; varying vec2 vUv;
+          void main(){
+            float v = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.25, vUv.y);
+            float side = mix(1.0, 0.35, vUv.x);
+            gl_FragColor = vec4(uSun * uK * v * side, 1.0);
+          }`,
+      }),
+    [],
+  );
+  const horizon = useMemo(() => {
+    const m = mat.clone();
+    m.uniforms.uK = { value: 0.16 };
+    return m;
+  }, [mat]);
+  useEffect(() => () => {
+    mat.dispose();
+    horizon.dispose();
+  }, [mat, horizon]);
+  return (
+    <>
+      <mesh material={mat} position={[0, 3, -12]}>
+        <planeGeometry args={[160, 12]} />
+      </mesh>
+      <mesh material={mat} position={[0, 2, -24]}>
+        <planeGeometry args={[200, 14]} />
+      </mesh>
+      {/* melts the line where the street meets the sky */}
+      <mesh material={horizon} position={[0, 0.5, -52]}>
+        <planeGeometry args={[260, 18]} />
+      </mesh>
+    </>
   );
 }
 
@@ -101,7 +149,7 @@ function Skyline({ count }: { count: number }) {
   const { geometry, material } = useMemo(() => {
     const g = new THREE.BoxGeometry(1, 1, 1);
     g.translate(0, 0.5, 0);
-    return { geometry: g, material: new THREE.MeshLambertMaterial({ color: '#ffffff' }) };
+    return { geometry: g, material: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82, metalness: 0.25 }) };
   }, []);
   useEffect(() => {
     const mesh = ref.current;
@@ -118,7 +166,7 @@ function Skyline({ count }: { count: number }) {
       const h = 1 + Math.pow(r(), 2) * (Math.abs(x) < 14 ? 9 : 6);
       m.compose(new THREE.Vector3(x, 0, z), new THREE.Quaternion(), new THREE.Vector3(w, h, d));
       mesh.setMatrixAt(i, m);
-      c.copy(ROOM).lerp(SLAB, r() * 0.6);
+      c.copy(INK).lerp(SLAB, r() * 0.45);
       mesh.setColorAt(i, c);
     }
     mesh.instanceMatrix.needsUpdate = true;
@@ -136,10 +184,11 @@ function Tower({ glowRef }: { glowRef: React.MutableRefObject<THREE.Sprite | nul
   const tex = useMemo(glowTexture, []);
   const mats = useMemo(
     () => ({
-      body: new THREE.MeshLambertMaterial({ color: '#121418' }),
-      slab: new THREE.MeshLambertMaterial({ color: SLAB }),
-      ap: new THREE.MeshBasicMaterial({ color: SUN }),
-      glow: new THREE.SpriteMaterial({ map: tex, color: SUN, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 }),
+      body: new THREE.MeshStandardMaterial({ color: '#0b0d10', roughness: 0.38, metalness: 0.6 }),
+      slab: new THREE.MeshStandardMaterial({ color: SLAB, roughness: 0.7, metalness: 0.2 }),
+      ap: new THREE.MeshBasicMaterial({ color: SUN, toneMapped: false }),
+      glow: new THREE.SpriteMaterial({ map: tex, color: SUN, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, depthTest: false, opacity: 0.42 }),
+      entryGlow: new THREE.SpriteMaterial({ map: tex, color: SUN, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, depthTest: false, opacity: 0.75 }),
     }),
     [tex],
   );
@@ -163,9 +212,9 @@ function Tower({ glowRef }: { glowRef: React.MutableRefObject<THREE.Sprite | nul
         return (
           <group key={`a${i}`} position={[-TOWER_W / 2 + 0.28, y, TOWER_W / 2 + 0.005]}>
             <mesh material={mats.ap}>
-              <planeGeometry args={[0.07, 0.07]} />
+              <planeGeometry args={[0.05, 0.05]} />
             </mesh>
-            <sprite ref={entry ? glowRef : undefined} material={mats.glow} scale={[0.55, 0.55, 1]} />
+            <sprite position={[0, 0, 0.12]} renderOrder={2} ref={entry ? glowRef : undefined} material={entry ? mats.entryGlow : mats.glow} scale={entry ? [0.5, 0.5, 1] : [0.32, 0.32, 1]} />
           </group>
         );
       })}
@@ -186,7 +235,8 @@ function Director({ state, onFirst }: { state: React.MutableRefObject<TowerState
   const first = useRef(false);
   const look = useMemo(() => new THREE.Vector3(), []);
   const from = useMemo(() => new THREE.Vector3(0, 5.5, 30), []);
-  const to = useMemo(() => ENTRY.clone().add(new THREE.Vector3(0.15, 0, 1.15)), []);
+  const to = useMemo(() => ENTRY.clone().add(new THREE.Vector3(0.6, -0.4, 11)), []);
+  const cam = camera as THREE.PerspectiveCamera;
 
   useEffect(() => {
     state.current.invalidate = invalidate;
@@ -208,8 +258,14 @@ function Director({ state, onFirst }: { state: React.MutableRefObject<TowerState
     camera.position.y += -s.my * 0.35 * (1 - push);
     look.set(0, 6, 0).lerp(ENTRY, push);
     camera.lookAt(look);
+    // Telephoto push: the lens tightens on the aperture instead of the camera flying into the facade.
+    const fov = 38 - 26 * push;
+    if (Math.abs(cam.fov - fov) > 0.01) {
+      cam.fov = fov;
+      cam.updateProjectionMatrix();
+    }
     if (glow.current) {
-      const k = 0.55 + push * 2.6 + Math.sin(s.t * 1.6) * 0.04;
+      const k = 0.5 + push * push * 1.4 + Math.sin(s.t * 1.2) * 0.02;
       glow.current.scale.set(k, k, 1);
     }
     if (!first.current) {
@@ -229,8 +285,10 @@ function SkylineWorld({ count }: { count: number }) {
   return (
     <>
       <Skyline count={count} />
-      <ambientLight color="#8a8f99" intensity={0.55} />
-      <directionalLight color={SUN} intensity={1.1} position={[-30, 8, 10]} />
+      <hemisphereLight args={['#3a3f4a', '#0e1013', 0.55]} />
+      <directionalLight color={SUN} intensity={2.2} position={[-16, 6, -55]} />
+      <directionalLight color="#9aa3b5" intensity={0.25} position={[20, 18, 30]} />
+      <Haze />
     </>
   );
 }
@@ -242,10 +300,10 @@ export default function TowerScene({ onReady, onFail, dpr, tier, state }: SceneP
       dpr={dpr}
       frameloop="demand"
       camera={{ position: [0, 5.5, 30], fov: 38, near: 0.1, far: 200 }}
-      gl={{ antialias: tier !== 'low', alpha: false, powerPreference: 'high-performance' }}
+      gl={{ antialias: tier !== 'low', alpha: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
       onCreated={({ gl, scene }) => {
         scene.background = INK;
-        scene.fog = new THREE.Fog(INK, 30, 85);
+        scene.fog = new THREE.FogExp2(INK, 0.018);
         gl.domElement.addEventListener('webglcontextlost', (e) => {
           e.preventDefault();
           onFail();

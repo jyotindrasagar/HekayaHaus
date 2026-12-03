@@ -64,7 +64,7 @@ export function WorkIndexPage() {
           <ul className="tiles tiles-wide" key={filter ?? 'all'}>
             {list.map((p) => (
               <li key={p.slug} className="tile">
-                <Link to={`/portfolio/${p.slug}`} data-cursor="View" className="tilt">
+                <Link to={`/portfolio/${p.slug}`} data-cursor="View">
                   <div className="tile-media">
                     <Img name={p.cover} sizes="(min-width: 1024px) 45vw, 100vw" />
                   </div>
@@ -130,7 +130,7 @@ export function ProjectPage() {
             <h1 className="h1">{p.title}</h1>
             <p className="lead">{p.summary}</p>
           </div>
-          {/* The signature move: the work arrives upside down and turns upright as you enter. */}
+          {/* The signature move: the work arrives out of focus and develops as you enter. */}
           <div className="container project-wall">
             <RoomFrame image={p.cover} ratio="cinema" flip priority sizes="100vw" heading={`INT. HAUS — ${level.toUpperCase()}`} />
           </div>

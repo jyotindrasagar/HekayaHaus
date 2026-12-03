@@ -12,8 +12,10 @@
   aperture; the city lands on the back wall upside down (seen) and the team turns it upright (felt). The site is that
   tower: the homepage opens on the skyline (Three.js, `src/components/three/TowerScene.tsx`) and descends floor by
   floor (`data-floor` on every section drives the Elevator); the footer is the basement.
-- The flip: projected images arrive inverted + soft and turn upright in 900 ms ease-in-out (`--ease-io`); reduced
-  motion → 300 ms cross-fade. Use `<Room>` / `<RoomFrame>` from `src/components/ui/Room.tsx`.
+- Develop (owner direction, replaces the 180° flip): projected images and words arrive out of focus and dim, then
+  pull into focus — blur + opacity only, 1.1 s ease-in-out (`--ease-io`); reduced motion → 300 ms cross-fade.
+  No rotation or 3D tilt anywhere. Use `<Room>` / `<RoomFrame>` from `src/components/ui/Room.tsx`.
+- Light from the street side is soft falloff only (blurred radial gradients); never hard-edged beams or cones.
 - Scene headings: `INT. HAUS — FLOOR NN — NAME` (IBM Plex Mono, uppercase). Datum: 2px Plaster rule at 82% of a frame.
 - Colours (see `src/styles/tokens.css`), no other hues: Ink `#0E1013`, Room `#17191D`, Slab `#2A2C31`,
   Plaster `#EAE5DA`, Sunlight `#E9C88F`, Stone `#5E5A52`, Stone light `#A39E93`.

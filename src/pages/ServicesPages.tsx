@@ -178,7 +178,7 @@ export function RelatedWork({ slugs, floor, title = 'Case studies' }: { slugs: s
       <ul className="tiles">
         {items.map((p) => (
           <Reveal as="li" key={p.slug} className="tile">
-            <Link to={`/portfolio/${p.slug}`} data-cursor="View" className="tilt">
+            <Link to={`/portfolio/${p.slug}`} data-cursor="View">
               <div className="tile-media">
                 <Img name={p.cover} sizes="(min-width: 1024px) 33vw, 100vw" />
               </div>

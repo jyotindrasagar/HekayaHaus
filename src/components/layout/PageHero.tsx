@@ -10,7 +10,7 @@ interface PageHeroProps {
   floorLabel: string;
   title: ReactNode;
   intro?: ReactNode;
-  /** Projection on the back wall of the page's room; flips upright on arrival. */
+  /** Projection on the back wall of the page's room; develops into focus on arrival. */
   image?: MediaName;
   crumbs: { name: string; path: string }[];
   children?: ReactNode;

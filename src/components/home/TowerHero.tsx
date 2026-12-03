@@ -172,7 +172,7 @@ export function TowerHero() {
               sizes="100vw"
               trace
               heading="INT. HAUS — FLOOR 09 — THE ROOM"
-              forceState={isStatic || flipped ? 'upright' : 'inverted'}
+              forceState={isStatic || flipped ? 'sharp' : 'soft'}
             />
             <p className="th-words">
               <span className={`th-seen projected ${flipped || isStatic ? 'is-gone' : ''}`}>BEYOND SEEN.</span>

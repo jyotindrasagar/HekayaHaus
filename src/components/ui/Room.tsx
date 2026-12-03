@@ -48,10 +48,10 @@ export function Room({
   );
 }
 
-/** Plays the flip when the element is well into view: hold inverted and soft, then turn 180° into focus. */
-function useFlip<T extends HTMLElement>(enabled = true, holdMs = 450) {
+/** Develops the projection when the frame is well into view: it holds soft and dim, then pulls into focus. */
+function useDevelop<T extends HTMLElement>(enabled = true, holdMs = 350) {
   const ref = useRef<T>(null);
-  const [state, setState] = useState<'inverted' | 'upright'>(enabled ? 'inverted' : 'upright');
+  const [state, setState] = useState<FrameState>(enabled ? 'soft' : 'sharp');
   useEffect(() => {
     const el = ref.current;
     if (!el || !enabled) return;
@@ -59,7 +59,7 @@ function useFlip<T extends HTMLElement>(enabled = true, holdMs = 450) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          t = window.setTimeout(() => setState('upright'), holdMs);
+          t = window.setTimeout(() => setState('sharp'), holdMs);
           io.disconnect();
         }
       },
@@ -74,13 +74,15 @@ function useFlip<T extends HTMLElement>(enabled = true, holdMs = 450) {
   return [ref, state] as const;
 }
 
+export type FrameState = 'soft' | 'sharp';
+
 interface FrameProps {
   /** Scene heading on the datum (2px Plaster rule at 82% of the frame height). */
   heading?: string;
   image?: MediaName;
   /** Words written in light on the back wall instead of / over an image. */
   words?: ReactNode;
-  /** Play the flip when the frame enters view. Static covers/thumbnails stay upright. */
+  /** Develop (blur + fade into focus) when the frame enters view. Static covers stay sharp. */
   flip?: boolean;
   /** A human trace in the foreground. */
   trace?: boolean;
@@ -88,13 +90,13 @@ interface FrameProps {
   sizes?: string;
   priority?: boolean;
   className?: string;
-  /** Overrides the internal flip state (hero sequence). */
-  forceState?: 'inverted' | 'upright';
+  /** Overrides the internal state (hero sequence). */
+  forceState?: FrameState;
 }
 
 /** The room as a picture: slabs, aperture, beam, the back wall carrying the projection, and the datum. */
 export function RoomFrame({ heading, image, words, flip = false, trace = false, ratio = 'wide', sizes = '(min-width: 1024px) 60vw, 100vw', priority, className = '', forceState }: FrameProps) {
-  const [ref, state] = useFlip<HTMLDivElement>(flip && !forceState);
+  const [ref, state] = useDevelop<HTMLDivElement>(flip && !forceState);
   const s = forceState ?? state;
   return (
     <div ref={ref} className={`frame frame-${ratio} ${className}`} data-state={s}>
@@ -102,7 +104,7 @@ export function RoomFrame({ heading, image, words, flip = false, trace = false, 
       <span className="frame-aperture" aria-hidden="true" />
       <span className="frame-beam" aria-hidden="true" />
       <div className="frame-wall">
-        <div className={`frame-projection ${flip || forceState ? 'is-flippable' : ''}`}>
+        <div className={`frame-projection ${flip || forceState ? 'is-developing' : ''}`}>
           {image && <Img name={image} sizes={sizes} priority={priority} />}
           {words && <div className="frame-words">{words}</div>}
         </div>
