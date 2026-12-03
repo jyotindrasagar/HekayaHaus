@@ -7,14 +7,30 @@
 - Only lightweight **poster images / thumbnails** for videos live locally (`public/media/img`).
 - The player loads only after the visitor presses play (no autoplay with sound, no preloading).
 
-## Locked design system
-- Colours: `#F7F5EF` `#FFFEFA` `#0B0D12` `#555960` `#1746FF` `#0B2FCE` `#DCE5FF` `#08152F` `#D9D8D2` `#C7D4FF` `#FFFFFF` (see `src/styles/tokens.css`). No other hues.
-- Fonts: Instrument Serif (display) + Manrope (UI/body), self-hosted via `@fontsource`. No other families.
+## Locked design system — "Haus Obscura" (brand map: Concept, brand & Instagram)
+- Concept: HekayaHaus is a dark tower on the Dubai skyline built as a camera. Each floor is a dark room with one
+  aperture; the city lands on the back wall upside down (seen) and the team turns it upright (felt). The site is that
+  tower: the homepage opens on the skyline (Three.js, `src/components/three/TowerScene.tsx`) and descends floor by
+  floor (`data-floor` on every section drives the Elevator); the footer is the basement.
+- The flip: projected images arrive inverted + soft and turn upright in 900 ms ease-in-out (`--ease-io`); reduced
+  motion → 300 ms cross-fade. Use `<Room>` / `<RoomFrame>` from `src/components/ui/Room.tsx`.
+- Scene headings: `INT. HAUS — FLOOR NN — NAME` (IBM Plex Mono, uppercase). Datum: 2px Plaster rule at 82% of a frame.
+- Colours (see `src/styles/tokens.css`), no other hues: Ink `#0E1013`, Room `#17191D`, Slab `#2A2C31`,
+  Plaster `#EAE5DA`, Sunlight `#E9C88F`, Stone `#5E5A52`, Stone light `#A39E93`.
+- Sunlight is light only (apertures, beams, words projected on a wall). Never type on a light ground, never lines,
+  logos or fills. No gold. Client logos render greyscale on Plaster plates.
+- Fonts (self-hosted via `@fontsource`), no other families: Fraunces (narrator / headings), IBM Plex Mono Medium
+  uppercase +8% tracking (architect labels), Inter (body, min 13px), Noto Naskh Arabic only for "حكاية" (About + end card).
+- Wordmark: HEKAYA Fraunces 300 + HAUS 800, with the supplied H mark (`public/media/brand`).
+- Never show doors, keys, lanterns, sand tones or calligraphy fills.
+- Banned words in copy: elevate, unlock, seamless, world-class, next-level, cutting-edge, game-changer, passionate,
+  journey, illusion, magic, "fastest growing", "not an agency".
 
 ## Content integrity
 - Business facts come from `CONTEXT.md`, `PAGES_AND_CONTENT.md`, `CONTACT_AND_SOCIALS.md`, `ASSETS_AND_MEDIA.md`.
 - Do not invent clients, metrics, testimonials, awards, articles, phone numbers or case-study results.
-- Verified metrics: 200+ brands/clients (owner-confirmed), 280% video engagement, 95% client satisfaction, 5K+ projects.
+- Verified metrics: 180M+ views overall for clients, 200+ client/brand collaborations (owner-confirmed), 280% video
+  engagement, 95% client satisfaction, 5K+ projects.
 - Contact: info@hekayahaus.com · WhatsApp +971 55 248 9492 · careers hr@hekayahaus.com (owner-supplied).
 - Structure (owner brief): three pillars Marketing / Performance / Growth (`src/data/services.ts`); nav = Portfolio,
   What We Do, About, Contact, Join the Haus (Careers, University Partnerships, Mentorship & Collaborations); Insights
@@ -22,11 +38,14 @@
 - Case studies (`src/data/work.ts`): Brief/Challenge/Thinking/Execution/Outcome render only when real data is filled in.
 
 ## Images
-- Source archive: `public/assets/`. Run `python scripts/optimize_media.py` to regenerate responsive WebP in
-  `public/media/img` and `src/data/media.generated.ts`. Use the `<Img>` component, never raw large files.
+- Source archive: `media-source/` (not deployed). Run `npm run media` (`scripts/optimize_media.py`) to regenerate
+  responsive WebP in `public/media/img` + `public/media/logos` and `src/data/media.generated.ts`; it also deletes
+  outputs that are no longer listed. Use the `<Img>` component, never raw large files. Remove an image from the
+  script's list when nothing uses it.
 
 ## Stack
-Vite + React 19 + TypeScript, react-router 7, GSAP/ScrollTrigger, Lenis, three + @react-three/fiber (lazy, tiered),
+Vite + React 19 + TypeScript (`noUnusedLocals` on), react-router 7, Lenis, three + @react-three/fiber (lazy,
+tiered, on-demand frames), native `position: sticky` + rAF for scroll sequences (no scroll-pinning library),
 Vercel (analytics, speed insights, `api/contact.ts` serverless form endpoint). `npm run build` also prerenders
 per-route `<head>` tags and regenerates `sitemap.xml`.
 

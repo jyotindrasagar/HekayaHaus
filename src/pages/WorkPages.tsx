@@ -1,21 +1,22 @@
-import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { PROJECTS } from '../data/work';
-import { PILLARS } from '../data/services';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { CASE_CATEGORIES, PROJECTS, type CaseCategory } from '../data/work';
+import { pillarById } from '../data/services';
 import { SITE } from '../data/site';
 import { Seo } from '../lib/seo';
 import { PageHero } from '../components/layout/PageHero';
 import { Img } from '../components/ui/Img';
 import { Reveal } from '../components/ui/Reveal';
+import { Room, RoomFrame } from '../components/ui/Room';
 import { ArrowIcon, Button } from '../components/ui/Buttons';
 import { VideoPlayer } from '../components/ui/VideoPlayer';
-import { FinalCTA } from '../components/home/Sections';
+import { InvitationFloor } from '../components/home/Floors';
 import NotFoundPage from './NotFoundPage';
 
 export function WorkIndexPage() {
-  const filters = ['All', ...PILLARS.map((p) => p.name)];
-  const [filter, setFilter] = useState('All');
-  const list = filter === 'All' ? PROJECTS : PROJECTS.filter((p) => PILLARS.find((x) => x.id === p.pillar)?.name === filter);
+  const [params, setParams] = useSearchParams();
+  const raw = params.get('category');
+  const filter = (CASE_CATEGORIES as readonly string[]).includes(raw ?? '') ? (raw as CaseCategory) : null;
+  const list = filter ? PROJECTS.filter((p) => p.categories.includes(filter)) : PROJECTS;
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Portfolio', path: '/portfolio' },
@@ -24,55 +25,66 @@ export function WorkIndexPage() {
     <>
       <Seo breadcrumbs={crumbs} />
       <PageHero
-        eyebrow="The work"
-        title={'Ideas are easy to talk about.\nThis is what happens when they become real.'}
-        accent={['become', 'real']}
+        scene="INT. HAUS — FLOOR 04 — THE WORK"
+        floor="04"
+        floorLabel="The work"
+        title={
+          <>
+            Ideas are easy to talk about. <em>This is what happens when they become real.</em>
+          </>
+        }
         intro={
           <>
-            <p>
-              Every project has a story behind it. A challenge to solve, an ambition to pursue, a moment worth creating.
-              Our portfolio brings together the work we’ve created with brands and businesses across production,
-              marketing, campaigns, branding and digital experiences.
+            <p className="lead">
+              Every project has a story behind it: a challenge to solve, an ambition to pursue, a moment worth creating.
+              Different briefs, different worlds, one commitment to making the work count.
             </p>
-            <p className="muted">Different briefs. Different worlds. One commitment to making the work count.</p>
+            <p className="work-metric">
+              <span className="narrator">180M+</span>
+              <span className="architect">views overall for clients</span>
+            </p>
           </>
         }
         crumbs={crumbs}
       >
         <Button to="/contact-us">Discuss a project</Button>
       </PageHero>
-      <section className="section work-index">
-        <div className="container">
-          <div className="filters" role="group" aria-label="Filter work by pillar">
-            {filters.map((c) => (
-              <button key={c} type="button" aria-pressed={filter === c} onClick={() => setFilter(c)}>
-                {c}
-              </button>
-            ))}
-          </div>
-          <ul className="work-masonry" key={filter}>
-            {list.map((p, i) => (
-              <Reveal as="li" key={p.slug} className={`wm-item wm-${i % 5}`} variant="clip">
+      <Room floor="04" label="Case studies" heading="INT. HAUS — FLOOR 04 — CASE STUDIES" tone="room">
+        <div className="filters" role="group" aria-label="Filter case studies by category">
+          <button type="button" aria-pressed={!filter} onClick={() => setParams({}, { replace: true })}>
+            All
+          </button>
+          {CASE_CATEGORIES.map((c) => (
+            <button key={c} type="button" aria-pressed={filter === c} onClick={() => setParams({ category: c }, { replace: true })}>
+              {c}
+            </button>
+          ))}
+        </div>
+        {list.length ? (
+          <ul className="tiles tiles-wide" key={filter ?? 'all'}>
+            {list.map((p) => (
+              <li key={p.slug} className="tile">
                 <Link to={`/portfolio/${p.slug}`} data-cursor="View" className="tilt">
-                  <div className="wm-media">
-                    <Img name={p.cover} sizes="(min-width: 1024px) 50vw, 100vw" />
+                  <div className="tile-media">
+                    <Img name={p.cover} sizes="(min-width: 1024px) 45vw, 100vw" />
                   </div>
-                  <div className="wm-meta">
-                    <h2>{p.title}</h2>
-                    <p>{p.category} · {p.discipline}</p>
-                    <ArrowIcon />
-                  </div>
+                  <h2 className="h4">{p.title}</h2>
+                  <p className="architect muted">{p.categories.join(' · ')}</p>
                 </Link>
-              </Reveal>
+              </li>
             ))}
           </ul>
-          <Reveal className="work-index-more">
-            <p>More of our film work streams on YouTube.</p>
-            <Button href={SITE.socials.youtube} external variant="ghost">HekayaHaus on YouTube</Button>
-          </Reveal>
+        ) : (
+          <p className="muted">Case studies for this category are being prepared.</p>
+        )}
+        <div className="more-on">
+          <p className="muted">More films stream on our YouTube channel.</p>
+          <Button href={SITE.socials.youtube} external variant="ghost">
+            HekayaHaus on YouTube
+          </Button>
         </div>
-      </section>
-      <FinalCTA />
+      </Room>
+      <InvitationFloor />
     </>
   );
 }
@@ -83,6 +95,7 @@ export function ProjectPage() {
   if (idx < 0) return <NotFoundPage />;
   const p = PROJECTS[idx];
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  const level = pillarById(p.pillar).level;
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Portfolio', path: '/portfolio' },
@@ -90,11 +103,11 @@ export function ProjectPage() {
   ];
   // Case-study chapters render only when real, project-specific information has been provided.
   const chapters = [
-    { k: 'The Brief', lead: 'Every meaningful project starts with a reason.', v: p.brief },
-    { k: 'The Challenge', lead: 'What needed to change?', v: p.challenge },
-    { k: 'The Thinking', lead: 'The strategy, creative direction and decisions behind the work.', v: p.thinking },
-    { k: 'The Execution', lead: 'From concept to production and delivery.', v: p.execution },
-    { k: 'The Outcome', lead: 'The impact of the project.', v: p.outcome },
+    { k: 'The brief', v: p.brief },
+    { k: 'The challenge', v: p.challenge },
+    { k: 'The thinking', v: p.thinking },
+    { k: 'The execution', v: p.execution },
+    { k: 'The outcome', v: p.outcome },
   ].filter((c) => c.v);
   return (
     <>
@@ -111,82 +124,93 @@ export function ProjectPage() {
         }}
       />
       <article className="project">
-        <PageHero eyebrow={`${p.category} — ${p.discipline}`} title={p.title} intro={<p>{p.summary}</p>} crumbs={crumbs} />
-        <Reveal className="project-cover container" variant="clip" parallax>
-          <Img name={p.cover} sizes="(min-width: 1400px) 1400px, 100vw" priority />
-        </Reveal>
-        <section className="section">
+        <header className="project-hero" data-floor="04" data-floor-label={p.title}>
+          <div className="container">
+            <p className="scene">INT. HAUS — {level.toUpperCase()} — {p.discipline.toUpperCase()}</p>
+            <h1 className="h1">{p.title}</h1>
+            <p className="lead">{p.summary}</p>
+          </div>
+          {/* The signature move: the work arrives upside down and turns upright as you enter. */}
+          <div className="container project-wall">
+            <RoomFrame image={p.cover} ratio="cinema" flip priority sizes="100vw" heading={`INT. HAUS — ${level.toUpperCase()}`} />
+          </div>
+        </header>
+
+        <section className="light project-text-room" data-floor="04" data-floor-label="The story">
           <div className="container project-body">
-            <dl className="project-facts">
+            <dl className="credits-block architect">
               {p.client && (
-                <div><dt>Client</dt><dd>{p.client}</dd></div>
+                <div>
+                  <dt>Client</dt>
+                  <dd>{p.client}</dd>
+                </div>
               )}
-              <div><dt>Category</dt><dd>{p.category}</dd></div>
-              <div><dt>Discipline</dt><dd>{p.discipline}</dd></div>
               <div>
-                <dt>Services</dt>
+                <dt>We did</dt>
+                <dd>{p.discipline}</dd>
+              </div>
+              <div>
+                <dt>Category</dt>
+                <dd>{p.categories.join(' · ')}</dd>
+              </div>
+              <div>
+                <dt>Rooms</dt>
                 <dd>
                   {p.services.map((s) => (
-                    <Link key={s.to} to={s.to}>{s.label}</Link>
+                    <Link key={s.to} to={s.to}>
+                      {s.label}
+                    </Link>
                   ))}
                 </dd>
               </div>
             </dl>
             <div className="project-text">
               {chapters.length > 0
-                ? chapters.map((c, i) => (
-                    <Reveal key={c.k} className="project-chapter" delay={i * 60}>
-                      <h2 className="eyebrow">{c.k}</h2>
-                      <p className="project-chapter-lead">{c.lead}</p>
-                      <p>{c.v}</p>
+                ? chapters.map((c) => (
+                    <Reveal key={c.k} className="chapter">
+                      <h2 className="scene">{c.k}</h2>
+                      <p className="narrator">{c.v}</p>
                     </Reveal>
                   ))
                 : p.body.map((para, i) => (
-                    <Reveal as="p" key={i} delay={i * 80}>{para}</Reveal>
+                    <Reveal as="p" key={i} className={i === 0 ? 'narrator project-first' : ''}>
+                      {para}
+                    </Reveal>
                   ))}
             </div>
           </div>
         </section>
+
         {p.video && (
-          <section className="section dark" aria-label={`${p.title} film`}>
-            <div className="container">
-              <VideoPlayer video={p.video} label="Play film" />
-            </div>
-          </section>
+          <Room floor="04" label="Screening room" heading="INT. HAUS — SCREENING ROOM" tone="room">
+            <VideoPlayer video={p.video} label="Play film" />
+          </Room>
         )}
+
         {p.gallery.length > 0 && (
-          <section className="section project-gallery" aria-label={`${p.title} gallery`}>
-            <div className="container">
-              <ul className={`mosaic mosaic-n${Math.min(p.gallery.length, 5)}`}>
-                {p.gallery.map((g, i) => (
-                  <Reveal as="li" key={g} variant="clip" delay={i * 70} className={`mosaic-${i}`} parallax>
-                    <Img name={g} sizes="(min-width: 1024px) 50vw, 100vw" />
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
-          </section>
+          <Room floor="04" label="On the wall" heading="INT. HAUS — ON THE WALL">
+            <ul className="mosaic">
+              {p.gallery.map((g, i) => (
+                <Reveal as="li" key={g} className={`mosaic-${i}`}>
+                  <Img name={g} sizes="(min-width: 1024px) 50vw, 100vw" />
+                </Reveal>
+              ))}
+            </ul>
+          </Room>
         )}
-        <section className="next-project dark">
+
+        <section className="next-project" data-floor="04" data-floor-label="Next room">
           <Link to={`/portfolio/${next.slug}`} className="container next-project-link" data-cursor="Next">
-            <span className="eyebrow eyebrow-light">Next project</span>
-            <span className="display-xl">{next.title}</span>
+            <span className="scene">Next room</span>
+            <span className="h2">{next.title}</span>
             <span className="next-project-media" aria-hidden="true">
-              <Img name={next.cover} sizes="40vw" decorative />
+              <Img name={next.cover} sizes="30vw" decorative />
             </span>
             <ArrowIcon />
           </Link>
         </section>
-        <section className="section project-cta">
-          <div className="container project-cta-inner">
-            <div>
-              <h2 className="display-m">Have something in mind?</h2>
-              <p className="muted">Let’s create something worth remembering.</p>
-            </div>
-            <Button to="/contact-us">Start your project</Button>
-          </div>
-        </section>
       </article>
+      <InvitationFloor />
     </>
   );
 }

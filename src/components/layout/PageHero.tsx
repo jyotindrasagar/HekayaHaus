@@ -1,64 +1,53 @@
 import type { ReactNode } from 'react';
 import type { MediaName } from '../../data/media.generated';
-import { Img } from '../ui/Img';
-import { Reveal, SplitText } from '../ui/Reveal';
+import { RoomFrame } from '../ui/Room';
 import { Breadcrumbs } from './Layout';
 
 interface PageHeroProps {
-  eyebrow: string;
-  title: string;
-  accent?: string[];
+  /** Scene heading, e.g. "INT. HAUS — THE LENS — GROWTH". */
+  scene: string;
+  floor: string;
+  floorLabel: string;
+  title: ReactNode;
   intro?: ReactNode;
+  /** Projection on the back wall of the page's room; flips upright on arrival. */
   image?: MediaName;
   crumbs: { name: string; path: string }[];
   children?: ReactNode;
-  ticker?: string[];
+  tags?: string[];
 }
 
-/** Inner-page hero: editorial headline with an image that opens from a vertical slot. */
-export function PageHero({ eyebrow, title, accent, intro, image, crumbs, children, ticker }: PageHeroProps) {
+/** Every inner page is a floor of the Haus: you arrive in its room, and its picture turns the right way up. */
+export function PageHero({ scene, floor, floorLabel, title, intro, image, crumbs, children, tags }: PageHeroProps) {
   return (
-    <header className={`page-hero ${image ? 'has-image' : ''}`}>
+    <header className={`page-hero ${image ? 'has-image' : ''}`} data-floor={floor} data-floor-label={floorLabel}>
+      <div className="room-light" aria-hidden="true">
+        <span className="room-aperture" />
+        <span className="room-beam" />
+      </div>
       <div className="container">
         <Breadcrumbs items={crumbs} />
         <div className="page-hero-grid">
           <div className="page-hero-copy">
-            <p className="eyebrow hero-in">{eyebrow}</p>
-            <SplitText as="h1" text={title} accent={accent} className="display-xl" immediate delay={80} />
-            {intro && (
-              <div className="page-hero-intro hero-in" style={{ '--d': '420ms' } as React.CSSProperties}>
-                {intro}
-              </div>
-            )}
-            {children && (
-              <div className="page-hero-actions hero-in" style={{ '--d': '520ms' } as React.CSSProperties}>
-                {children}
-              </div>
-            )}
+            <p className="scene">{scene}</p>
+            <h1 className="h1">{title}</h1>
+            {intro && <div className="page-hero-intro">{intro}</div>}
+            {children && <div className="page-hero-actions">{children}</div>}
           </div>
           {image && (
-            <div className="page-hero-media hero-in hero-mask" style={{ '--d': '100ms' } as React.CSSProperties}>
-              <Img name={image} sizes="(min-width: 1024px) 42vw, 100vw" priority />
+            <div className="page-hero-media">
+              <RoomFrame image={image} ratio="tall" flip priority sizes="(min-width: 1024px) 40vw, 100vw" heading={scene} />
             </div>
           )}
         </div>
-      </div>
-      {ticker && (
-        <Reveal className="ticker" variant="fade">
-          <div className="ticker-track" aria-label={ticker.join(', ')}>
-            {[0, 1].map((k) => (
-              <span key={k} aria-hidden={k === 1 || undefined}>
-                {ticker.map((t) => (
-                  <span key={t}>
-                    {t}
-                    <i aria-hidden="true">✦</i>
-                  </span>
-                ))}
-              </span>
+        {tags && (
+          <ul className="page-hero-tags architect" aria-label="Includes">
+            {tags.map((t) => (
+              <li key={t}>{t}</li>
             ))}
-          </div>
-        </Reveal>
-      )}
+          </ul>
+        )}
+      </div>
     </header>
   );
 }

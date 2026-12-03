@@ -24,13 +24,17 @@ export function LogoMark({ className = '' }: { className?: string }) {
   return <span className={`logo-mark ${className}`} aria-hidden="true" />;
 }
 
-export function Wordmark({ light, tag = true }: { light?: boolean; tag?: boolean }) {
+/** HEKAYA in Fraunces Light, HAUS in ExtraBold: story soft, home solid. Paired with the H mark logo file. */
+export function Wordmark({ tag = true, size = 'md' }: { tag?: boolean; size?: 'md' | 'xl' }) {
   return (
-    <span className={`wordmark ${light ? 'wordmark-light' : ''}`}>
+    <span className={`wordmark wordmark-${size}`}>
       <LogoMark />
       <span className="wordmark-text">
-        <span className="wordmark-name">HEKAYAHAUS</span>
-        {tag && <span className="wordmark-tag">Beyond seen. Into felt.</span>}
+        <span className="wordmark-name">
+          <span className="wm-story">HEKAYA</span>
+          <span className="wm-home">HAUS</span>
+        </span>
+        {tag && <span className="wordmark-tag scene">Beyond seen. Into felt.</span>}
       </span>
     </span>
   );

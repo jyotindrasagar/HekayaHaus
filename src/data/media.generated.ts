@@ -12,18 +12,6 @@ export const MEDIA = {
     "alt": "Cinematic portrait of a woman lit by a single tungsten bulb",
     "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoLABAAA4BaJZgCdADa5OS8AP7zSqWLO8frniA2veupwYZqgdQDHebSzu1D/0dS6n4fOaDwZGUTvqmZwEdNT/r09StRgemIoHLMUrgA"
   },
-  "portrait-lightbulb-duo": {
-    "w": 4000,
-    "h": 6000,
-    "widths": [
-      480,
-      960,
-      1440,
-      2200
-    ],
-    "alt": "Cinematic portrait of a woman lit by a single tungsten bulb, cobalt duotone",
-    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAQCdASoLABAAA4BaJbACdADVo0AA/vd66sIO4q7arnXz9h9rdFhfoP1o85OPMgvKl5bMF/sfIuZBRt8xedOykP79zBP9gQAAAA=="
-  },
   "portrait-neon": {
     "w": 4000,
     "h": 6000,
@@ -305,6 +293,16 @@ export const MEDIA = {
     ],
     "alt": "HekayaHaus showreel title frames",
     "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAgAA4BaJZQAAueAmieOMAD+8QQr0ub14OwiNBFgpHKK3z4rpHylaY9keSjiqnB+kiv1ygwAbIAA"
+  },
+  "founder-nimit-thawrani": {
+    "w": 1333,
+    "h": 2000,
+    "widths": [
+      480,
+      960
+    ],
+    "alt": "Nimit Thawrani, founder of HekayaHaus, seated portrait",
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoLABAAA4BaJQBOgCIBd+bKwAAA/u0HI0/+sJ9Cgb2i0juFpGoePl9BPs/qZamVtdfccNA+Rni/kb/l+O1MHj16HW+Z47rc3b5404jYlduYAAAA"
   }
 } as const;
 

@@ -86,8 +86,8 @@ export function ContactForm({ compact }: { compact?: boolean }) {
   if (status === 'sent') {
     return (
       <div className="form-done" ref={statusRef} tabIndex={-1} role="status">
-        <p className="eyebrow">Message received</p>
-        <h3 className="display-m">Thank you for reaching out.</h3>
+        <p className="scene">Message received</p>
+        <h3 className="h3">Thank you for reaching out.</h3>
         <p>Your story has reached the right place. Someone from our team will be in touch shortly.</p>
         <Button href={SITE.calendar} external>Book a discovery call</Button>
       </div>

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FEATURED_SLUGS, PROJECTS } from '../../data/work';
+import { CASE_CATEGORIES, FEATURED_SLUGS, PROJECTS } from '../../data/work';
 import { Img } from '../ui/Img';
-import { Reveal, SplitText } from '../ui/Reveal';
 import { ArrowIcon, Button } from '../ui/Buttons';
 import { getCapabilities } from '../../lib/quality';
 import { getLenis } from '../layout/SmoothScroll';
@@ -178,55 +177,71 @@ export function WorkGallery() {
 
   return (
     <section
-      className={`work section dark ${horizontal ? 'is-horizontal' : ''}`}
+      className={`work ${horizontal ? 'is-horizontal' : ''}`}
       id="work"
       ref={section}
       aria-labelledby="work-title"
       style={{ height }}
+      data-floor="04"
+      data-floor-label="The work"
     >
       <div className="work-stage">
-      <div className="work-head container">
-        <div>
-          <Reveal as="p" className="eyebrow eyebrow-light">Featured work</Reveal>
-          <SplitText as="h2" text="Don’t take our word for it. Look closer." accent={['Look', 'closer']} className="display-l" />
+        <div className="work-head container">
+          <div>
+            <p className="scene">INT. HAUS — FLOOR 04 — THE WORK</p>
+            <h2 id="work-title" className="h2">
+              Don’t take our word for it. <em>Look closer.</em>
+            </h2>
+          </div>
+          <div className="work-head-side">
+            <p className="work-metric">
+              <span className="narrator">180M+</span>
+              <span className="architect">views overall for clients</span>
+            </p>
+            <ul className="work-cats architect" aria-label="Case-study categories">
+              {CASE_CATEGORIES.map((c) => (
+                <li key={c}>
+                  <Link to={`/portfolio?category=${encodeURIComponent(c)}`}>{c}</Link>
+                </li>
+              ))}
+            </ul>
+            <Button to="/portfolio" variant="ghost">
+              Explore the portfolio
+            </Button>
+          </div>
         </div>
-        <div className="work-head-side">
-          <Reveal as="p">Different challenges. Different ambitions. Different industries. Every project begins with understanding what needs to change — and ends with something built to make a difference.</Reveal>
-          <Button to="/portfolio" variant="outline-light">Explore our portfolio</Button>
-        </div>
-      </div>
-      <div className="work-viewport" ref={viewport}>
-        <ul className="work-track" ref={track}>
-          {projects.map((p, i) => (
-            <li key={p.slug} className="work-card" data-cursor="Drag">
-              <Link to={`/portfolio/${p.slug}`}>
-                <div className="work-card-media">
-                  <Img name={p.cover} sizes="(min-width: 1024px) 46vw, 82vw" />
-                </div>
-                <div className="work-card-meta">
-                  <span className="work-card-n">{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{p.title}</h3>
-                    <p>{p.category} · {p.discipline}</p>
+        <div className="work-viewport" ref={viewport}>
+          <ul className="work-track" ref={track}>
+            {projects.map((p, i) => (
+              <li key={p.slug} className="work-card" data-cursor="Drag">
+                <Link to={`/portfolio/${p.slug}`}>
+                  <div className="work-card-media">
+                    <Img name={p.cover} sizes="(min-width: 1024px) 46vw, 82vw" />
                   </div>
-                  <span className="work-card-go">
-                    View project <ArrowIcon />
-                  </span>
-                </div>
+                  <div className="work-card-meta">
+                    <span className="architect">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3 className="h4">{p.title}</h3>
+                      <p className="architect muted">{p.categories.join(' · ')}</p>
+                    </div>
+                    <span className="work-card-go architect">
+                      View <ArrowIcon />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+            <li className="work-card work-card-end">
+              <Link to="/portfolio">
+                <span className="h3">See all work</span>
+                <ArrowIcon />
               </Link>
             </li>
-          ))}
-          <li className="work-card work-card-end">
-            <Link to="/portfolio">
-              <span className="display-m">See all work</span>
-              <ArrowIcon />
-            </Link>
-          </li>
-        </ul>
-      </div>
-      <div className="work-progress container" aria-hidden="true">
-        <span />
-      </div>
+          </ul>
+        </div>
+        <div className="work-progress container" aria-hidden="true">
+          <span />
+        </div>
       </div>
     </section>
   );

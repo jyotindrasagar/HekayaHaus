@@ -37,8 +37,9 @@ export function SocialIcons() {
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-floor="B" data-floor-label="Basement">
       <div className="container">
+        <p className="scene footer-scene">INT. HAUS — BASEMENT — WHERE EVERYTHING CONNECTS</p>
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" aria-label="HekayaHaus home">
@@ -52,7 +53,7 @@ export function SiteFooter() {
             <ul>
               <li><Link to="/portfolio">Portfolio</Link></li>
               <li><Link to="/about">About</Link></li>
-              <li><Link to="/blogs">Insights</Link></li>
+              <li><Link to="/blogs">Journal</Link></li>
               <li><Link to="/contact-us">Contact</Link></li>
               {JOIN_LINKS.map((j) => (
                 <li key={j.to}><Link to={j.to}>{j.short}</Link></li>
@@ -63,7 +64,7 @@ export function SiteFooter() {
             <h2 className="footer-h">Capabilities</h2>
             <ul>
               {PILLARS.map((p) => (
-                <li key={p.id}><Link to={p.route}>{p.n} — {p.name}</Link></li>
+                <li key={p.id}><Link to={p.route}>{p.level} — {p.name}</Link></li>
               ))}
               <li><Link to="/allserviceshekayahaus">All capabilities</Link></li>
             </ul>
@@ -79,6 +80,9 @@ export function SiteFooter() {
           <div>
             <h2 className="footer-h">Get in touch</h2>
             <p className="footer-touch">Have a project, an ambition or a challenge worth discussing?</p>
+            <p className="footer-touch">
+              <a href={SITE.socials.crew} target="_blank" rel="noopener noreferrer">@hekayacrew</a> — team, culture and hiring
+            </p>
             <address>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               <br />
@@ -88,8 +92,12 @@ export function SiteFooter() {
             </address>
           </div>
         </div>
-        <div className="footer-mega" aria-hidden="true">
-          Beyond seen. <em>Into felt.</em>
+        <div className="end-card" aria-hidden="true">
+          <span className="end-card-word">
+            <span className="wm-story">HEKAYA</span>
+            <span className="wm-home">HAUS</span>
+          </span>
+          <span className="arabic end-card-ar" lang="ar">حكاية</span>
         </div>
         <div className="footer-bottom">
           <p>{SITE.copyright}</p>

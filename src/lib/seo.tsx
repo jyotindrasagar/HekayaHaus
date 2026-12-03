@@ -39,8 +39,8 @@ export function Seo(props: SeoProps) {
   useEffect(() => {
     const base = metaFor(pathname);
     const title = props.title ?? base?.title ?? SITE.name;
-    const description = props.description ?? base?.description ?? SITE.philosophy;
-    const image = `${SITE.url}${props.image ?? base?.image ?? '/media/img/portrait-lightbulb-duo-1440.webp'}`;
+    const description = props.description ?? base?.description ?? SITE.description;
+    const image = `${SITE.url}${props.image ?? base?.image ?? '/media/img/auto-mercedes-dubai-2-1440.webp'}`;
     const canonical = `${SITE.url}${pathname === '/' ? '/' : pathname.replace(/\/+$/, '')}`;
 
     document.title = title;

@@ -1,15 +1,17 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/noto-naskh-arabic/arabic-400.css';
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/layout.css';
 import './styles/components.css';
 import './styles/home.css';
 import './styles/pages.css';
-import './styles/v2.css';
 import { App } from './App';
 
 document.documentElement.classList.add('js');

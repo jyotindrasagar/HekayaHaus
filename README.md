@@ -1,21 +1,25 @@
 # HekayaHaus — website
 
-**Beyond seen. Into felt.** Cinematic site for HekayaHaus FZC-LLC (Dubai): media production, marketing & branding,
-technology. Vite + React 19 + TypeScript, GSAP/ScrollTrigger, Lenis, three.js / React Three Fiber.
+**Beyond seen. Into felt.** Site for HekayaHaus FZC-LLC (Dubai), built on the "Haus Obscura" brand map: a dark tower
+on the Dubai skyline built as a camera. The homepage opens on the skyline in Three.js and descends floor by floor; every
+image arrives upside down and turns upright. Vite + React 19 + TypeScript, Lenis, three.js / React Three Fiber.
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # type-check, build, prerender per-route <head> tags + sitemap.xml
 npm run preview  # serve the production build
-npm run media    # regenerate responsive WebP images from public/assets (needs Python + Pillow)
+npm run media    # regenerate responsive WebP from media-source/ (needs Python + Pillow)
 ```
 
 ## Structure
 - `src/data/` — all business content (verified, from `PAGES_AND_CONTENT.md` etc.): `site.ts`, `services.ts`
   (3 pillars + 6 legacy service pages), `work.ts` (portfolio), `videos.ts` (external video sources), `seo.ts`.
-- `src/components/home/` — homepage sections; `layout/` — header, mobile nav, footer, scroll FX; `three/` — WebGL scenes;
-  `ui/` — Img, Reveal/SplitText, Buttons, FAQ, VideoPlayer.
+- `src/components/home/` — the tower film (`TowerHero`), the tower in section, and every floor (`Floors.tsx`, `WorkGallery`);
+  `layout/` — header, mobile nav, footer (basement), Elevator, PageHero; `three/` — `TowerScene` + `InteractiveCanvas`;
+  `ui/` — Room / RoomFrame (the flip), Img, Reveal, Buttons, FAQ, VideoPlayer.
+- `src/styles/` — `tokens.css` (brand), `base.css`, `layout.css`, `components.css`, `home.css`, `pages.css`.
+- `media-source/` — original images (not deployed); `public/media/` — generated WebP, logos, brand marks.
 - `src/pages/` — code-split routes. Legacy URLs (`/media-production-dubai`, `/contact-us`, `/blogs`, …) are preserved.
 - `api/contact.ts` — Vercel serverless endpoint for the inquiry form.
 
@@ -39,5 +43,5 @@ to info@hekayahaus.com — it never fakes a success. Spam protection: honeypot, 
 
 ## Performance & 3D
 WebGL scenes load lazily after first paint, only on capable devices (quality tiers: high / balanced / low via
-`src/lib/quality.ts`), pause off-screen, cap DPR, drop resolution under load, dispose resources and fall back to the
+`src/lib/quality.ts`), render on demand, pause off-screen, cap DPR, dispose resources and fall back to the
 static CSS composition on context loss, reduced motion or Save-Data. All content works without WebGL or JavaScript animation.

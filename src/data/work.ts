@@ -9,8 +9,18 @@ import type { ExternalVideo } from './videos';
  * Case-study sections (brief/challenge/thinking/execution/outcome) are optional and only render when filled in
  * with real, project-specific information. Never manufacture results or attribute achievements without evidence.
  */
+/** Case-study categories (owner brief). A project can sit in more than one. */
+export const CASE_CATEGORIES = [
+  'Social Media & Marketing',
+  'Digital Marketing & Web',
+  'Media Production',
+  'AI Automation, CRM & Development',
+] as const;
+export type CaseCategory = (typeof CASE_CATEGORIES)[number];
+
 export interface Project {
   pillar: PillarId;
+  categories: CaseCategory[];
   client?: string;
   brief?: string;
   challenge?: string;
@@ -34,6 +44,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     slug: 'automotive-films',
+    categories: ['Media Production'],
     pillar: 'performance',
     title: 'Automotive in Motion',
     category: 'Automotive',
@@ -52,6 +63,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'motorsport-key-art',
+    categories: ['Social Media & Marketing'],
     pillar: 'marketing',
     title: 'Motorsport Key Art',
     category: 'Sports & Motorsport',
@@ -70,6 +82,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'film-key-art',
+    categories: ['Social Media & Marketing', 'Media Production'],
     pillar: 'marketing',
     title: 'Film & Music Key Art',
     category: 'Entertainment',
@@ -87,6 +100,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'cinematic-portraiture',
+    categories: ['Media Production'],
     pillar: 'performance',
     title: 'Cinematic Portraiture',
     category: 'Fashion & Beauty',
@@ -104,6 +118,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'kofo-brand-identity',
+    categories: ['Social Media & Marketing'],
     pillar: 'marketing',
     title: 'Kofo',
     category: 'Brand Identity',
@@ -121,6 +136,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'events-and-experiences',
+    categories: ['Media Production'],
     pillar: 'performance',
     title: 'Events & Experiences',
     category: 'Events',
@@ -138,6 +154,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'hospitality-fnb',
+    categories: ['Media Production', 'Social Media & Marketing'],
     pillar: 'performance',
     title: 'Hospitality & F&B',
     category: 'Hospitality',
@@ -155,6 +172,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'digital-products',
+    categories: ['Digital Marketing & Web', 'AI Automation, CRM & Development'],
     pillar: 'growth',
     title: 'Digital Products',
     category: 'Technology',
@@ -172,6 +190,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'social-content',
+    categories: ['Social Media & Marketing'],
     pillar: 'marketing',
     title: 'Social & Campaign Content',
     category: 'Marketing',

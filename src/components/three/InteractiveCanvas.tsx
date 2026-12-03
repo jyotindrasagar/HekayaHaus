@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { getCapabilities } from '../../lib/quality';
 import { useInViewport, useNearViewport, usePageVisible } from '../../lib/hooks';
 
@@ -100,4 +100,3 @@ export function InteractiveCanvas({
   );
 }
 
-export const lazyScene = (l: Loader) => lazy(l);

@@ -12,12 +12,6 @@ interface ImgProps {
   decorative?: boolean;
 }
 
-export const srcFor = (name: MediaName, width = 1440) => {
-  const m = MEDIA[name];
-  const w = [...m.widths].reverse().find((x) => x <= width) ?? m.widths[0];
-  return `/media/img/${name}-${w}.webp`;
-};
-
 export function Img({ name, sizes = '100vw', alt, className, priority, style, decorative }: ImgProps) {
   const m = MEDIA[name];
   const srcSet = m.widths.map((w) => `/media/img/${name}-${w}.webp ${w}w`).join(', ');

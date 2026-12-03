@@ -23,7 +23,7 @@ interface BtnProps {
   href?: string;
   onClick?: () => void;
   children: ReactNode;
-  variant?: 'primary' | 'ghost' | 'light' | 'outline-light';
+  variant?: 'primary' | 'ghost';
   className?: string;
   external?: boolean;
   icon?: ReactNode;
@@ -65,17 +65,4 @@ export function Button({ to, href, onClick, children, variant = 'primary', class
       {inner}
     </button>
   );
-}
-
-export function TextLink({ to, children, className = '' }: { to: string; children: ReactNode; className?: string }) {
-  return (
-    <Link to={to} className={`text-link ${className}`}>
-      <span>{children}</span>
-      <ArrowIcon />
-    </Link>
-  );
-}
-
-export function Eyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
-  return <p className={`eyebrow ${light ? 'eyebrow-light' : ''}`}>{children}</p>;
 }

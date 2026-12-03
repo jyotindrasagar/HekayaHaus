@@ -3,31 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { SmoothScroll, scrollToTarget } from './SmoothScroll';
-import { ScrollFX } from './ScrollFX';
+import { Elevator } from './Elevator';
 import { InteractionFX } from './InteractionFX';
-
-function ScrollProgress() {
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-    };
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    update();
-    return () => {
-      window.removeEventListener('scroll', on);
-      window.removeEventListener('resize', on);
-    };
-  }, []);
-  return <div className="scroll-progress" ref={bar} aria-hidden="true" />;
-}
 
 /** Scroll restoration + hash links + a short curtain wipe between routes. */
 function RouteEffects() {
@@ -71,14 +48,13 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <SmoothScroll />
-      <ScrollProgress />
       <SiteHeader />
       <RouteEffects />
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<div className="page-loading" aria-busy="true" />}>{children}</Suspense>
       </main>
       <SiteFooter />
-      <ScrollFX />
+      <Elevator />
       <InteractionFX />
     </>
   );

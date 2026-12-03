@@ -1,41 +1,35 @@
-import { Seo, faqSchema } from '../lib/seo';
-import { HOME_FAQS } from '../data/site';
-import { HeroSection } from '../components/home/HeroSection';
-import { ExpandingImage, Manifesto, StoryStatement } from '../components/home/Manifesto';
-import { Showreel } from '../components/home/Showreel';
-import { ServicePillars } from '../components/home/ServicePillars';
+import { Seo } from '../lib/seo';
+import { pillarById } from '../data/services';
+import { TowerHero } from '../components/home/TowerHero';
 import { WorkGallery } from '../components/home/WorkGallery';
-import { ProcessSection } from '../components/home/ProcessSection';
-import { FeaturedIn, FinalCTA, MetricsSection, Principles } from '../components/home/Sections';
-import { FAQ } from '../components/ui/FAQ';
-import { Reveal, SplitText } from '../components/ui/Reveal';
+import {
+  FeaturedByFloor,
+  FoundationsFloor,
+  InvitationFloor,
+  PillarFloor,
+  ProcessFloor,
+  ResultsFloor,
+  ScreeningFloor,
+  StoryFloor,
+} from '../components/home/Floors';
 
+/** The homepage is the tower: arrive from the skyline, enter through the roof, descend floor by floor. */
 export default function HomePage() {
   return (
     <>
-      <Seo jsonLd={faqSchema(HOME_FAQS)} />
-      <HeroSection />
-      <StoryStatement />
-      <FeaturedIn />
-      <Manifesto />
-      <Showreel />
-      <ServicePillars />
-      <ExpandingImage />
+      <Seo />
+      <TowerHero />
+      <FeaturedByFloor />
+      <StoryFloor />
+      <ScreeningFloor />
+      <PillarFloor pillar={pillarById('growth')} floor="07" />
+      <PillarFloor pillar={pillarById('performance')} floor="06" />
+      <PillarFloor pillar={pillarById('marketing')} floor="05" />
       <WorkGallery />
-      <ProcessSection />
-      <MetricsSection />
-      <Principles />
-      <section className="section faq-section" aria-labelledby="faq-title">
-        <div className="container faq-grid">
-          <div>
-            <Reveal as="p" className="eyebrow">FAQ</Reveal>
-            <SplitText as="h2" text="Questions, answered." accent={['answered']} className="display-l" />
-            <span id="faq-title" className="sr-only">Frequently asked questions</span>
-          </div>
-          <FAQ items={HOME_FAQS} />
-        </div>
-      </section>
-      <FinalCTA />
+      <ProcessFloor />
+      <ResultsFloor />
+      <InvitationFloor />
+      <FoundationsFloor />
     </>
   );
 }

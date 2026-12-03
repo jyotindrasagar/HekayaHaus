@@ -49,7 +49,7 @@ export function MobileNavigation({ open, onClose }: { open: boolean; onClose: ()
       <div className="mnav-panel" ref={panel} role="dialog" aria-modal="true" aria-label="Menu">
         <div className="mnav-top">
           <Link to="/" onClick={onClose} aria-label="HekayaHaus home">
-            <Wordmark light tag={false} />
+            <Wordmark tag={false} />
           </Link>
           <button ref={closeBtn} type="button" className="mnav-close" onClick={onClose} aria-label="Close menu">
             <span />
@@ -79,7 +79,7 @@ export function MobileNavigation({ open, onClose }: { open: boolean; onClose: ()
           </ul>
         </nav>
         <div className="mnav-foot">
-          <a className="btn btn-light" href={SITE.calendar} target="_blank" rel="noopener noreferrer">
+          <a className="btn" href={SITE.calendar} target="_blank" rel="noopener noreferrer">
             <span className="btn-label">Book a discovery call</span>
           </a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>

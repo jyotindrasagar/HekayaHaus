@@ -1,6 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-
-export const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+import { useEffect, useRef, useState } from 'react';
 
 /** True once the element has come within `rootMargin` of the viewport (latching). */
 export function useNearViewport<T extends Element>(rootMargin = '200px') {
@@ -49,16 +47,4 @@ export function usePageVisible() {
     return () => document.removeEventListener('visibilitychange', on);
   }, []);
   return visible;
-}
-
-export function useMediaQuery(q: string) {
-  const [m, setM] = useState(() => (typeof window === 'undefined' ? false : window.matchMedia(q).matches));
-  useEffect(() => {
-    const mq = window.matchMedia(q);
-    const on = () => setM(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, [q]);
-  return m;
 }

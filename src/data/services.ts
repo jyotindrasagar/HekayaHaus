@@ -11,12 +11,22 @@ export interface PillarService {
   body: string[];
   /** Specialist page with more detail, when one exists. */
   link?: string;
+  /** Real photograph from the HekayaHaus archive shown with the service. */
+  image: MediaName;
 }
 
 export interface Pillar {
   id: PillarId;
   n: string;
   name: string;
+  /** Where the pillar lives in the tower. */
+  level: 'The Lens' | 'The Studios' | 'The Street';
+  /** What its rooms do (brand map). */
+  does: string;
+  /** Scene heading for its floor. */
+  scene: string;
+  /** Lines written on the walls of this level (brand map), when available. */
+  wall?: string[];
   route: string;
   /** Short line under the pillar name (homepage). */
   line: string;
@@ -37,8 +47,11 @@ export interface Pillar {
 export const PILLARS: Pillar[] = [
   {
     id: 'marketing',
-    n: '01',
+    n: '03',
     name: 'Marketing',
+    level: 'The Street',
+    does: 'Put the image on the city’s surfaces.',
+    scene: 'INT. HAUS — THE STREET — MARKETING',
     route: '/what-we-do/marketing',
     line: 'Building the brand people remember and talk about.',
     intro: [
@@ -62,6 +75,7 @@ export const PILLARS: Pillar[] = [
     services: [
       {
         name: 'Social Media Management',
+        image: 'design-grid',
         link: '/content-marketing-dubai',
         body: [
           'Your social presence should feel like an extension of your brand, not a collection of posts to fill a calendar.',
@@ -70,6 +84,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Brand Strategy & Identity',
+        image: 'brand-kofo',
         link: '/graphics-dubai',
         body: [
           'A strong brand is more than a logo. It’s what people think, feel and remember when they encounter your business.',
@@ -78,6 +93,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Influencer & Talent Marketing',
+        image: 'portrait-neon',
         link: '/pr-influencer-marketing-dubai',
         body: [
           'The right voice can introduce your brand to an audience in a way traditional advertising cannot.',
@@ -86,6 +102,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Public Relations & Media Placement',
+        image: 'event-neon-arcade',
         link: '/pr-influencer-marketing-dubai',
         body: [
           'Some stories deserve a bigger platform.',
@@ -95,6 +112,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Creative Strategy & Campaigns',
+        image: 'poster-f1-hamilton',
         body: [
           'From the first idea to the final execution, we develop creative campaigns that give people a reason to stop, pay attention and act.',
         ],
@@ -108,6 +126,9 @@ export const PILLARS: Pillar[] = [
     id: 'performance',
     n: '02',
     name: 'Performance',
+    level: 'The Studios',
+    does: 'Make the image.',
+    scene: 'INT. HAUS — THE STUDIOS — PERFORMANCE',
     route: '/what-we-do/performance',
     line: 'Creating work that doesn’t just look good — it performs.',
     intro: [
@@ -126,14 +147,16 @@ export const PILLARS: Pillar[] = [
     services: [
       {
         name: 'Media Production',
+        image: 'auto-mercedes-dubai',
         link: '/media-production-dubai',
         body: [
           'Stories deserve to be told properly.',
-          'We produce films, commercials, branded content, corporate videos, photography, social-first content and high-end visual experiences. From concept development and scripting to filming, editing, colour grading and final delivery, we take care of the complete production journey.',
+          'We produce films, commercials, branded content, corporate videos, photography, social-first content and high-end visual experiences. From concept development and scripting to filming, editing, colour grading and final delivery, we take care of the whole production.',
         ],
       },
       {
         name: 'Campaign Production & Execution',
+        image: 'events-decor',
         link: '/event-organise-dubai',
         body: [
           'A campaign is more than a collection of assets. It is one connected idea experienced across different touchpoints.',
@@ -142,6 +165,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Performance Marketing',
+        image: 'social-campaign',
         link: '/performance-marketing-dubai',
         body: [
           'Getting attention is one thing. Knowing what to do with it is another.',
@@ -150,14 +174,16 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Digital Marketing',
+        image: 'web-landing',
         link: '/performance-marketing-dubai',
         body: [
           'Your customers don’t experience your brand in just one place. Neither should your marketing.',
-          'We connect digital channels, creative content and marketing strategy into a more consistent customer journey.',
+          'We connect digital channels, creative content and marketing strategy into a more consistent path from first look to purchase.',
         ],
       },
       {
         name: 'Graphic Design & Creative Content',
+        image: 'poster-teaser',
         link: '/graphics-dubai',
         body: [
           'From a single visual to a complete campaign identity, we create design that communicates clearly, feels distinctive and stays true to your brand.',
@@ -165,6 +191,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Drone, FPV & Aerial Production',
+        image: 'auto-mercedes-dubai-2',
         link: '/media-production-dubai',
         body: [
           'Some perspectives change the entire story.',
@@ -173,6 +200,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'CGI, 3D & VFX',
+        image: 'poster-f1-verstappen',
         link: '/graphics-dubai',
         body: [
           'When reality needs a little more imagination, we bring ideas to life through computer-generated imagery, visual effects, 3D design and motion-led experiences.',
@@ -180,6 +208,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Audio, Voiceover & Sound',
+        image: 'film-set-clapper',
         link: '/audio-direction-dubai',
         body: ['Original music, multilingual voiceover, dubbing, sound design and mixing — polished sound for cinematic impact.'],
       },
@@ -190,8 +219,19 @@ export const PILLARS: Pillar[] = [
   },
   {
     id: 'growth',
-    n: '03',
+    n: '01',
     name: 'Growth',
+    level: 'The Lens',
+    does: 'Aims and focuses the whole tower, and keeps it working after the campaign ends.',
+    scene: 'INT. HAUS — THE LENS — GROWTH',
+    wall: [
+      'The top of the Haus is the lens.',
+      'A campaign gets attention. Systems keep it working after the campaign ends.',
+      'Websites and e-commerce: where interest becomes a decision.',
+      'CRM and AI agents: no lead lost in a scattered conversation.',
+      'SEO, AEO and GEO: so people, and the AI they ask, can find you.',
+      'Growth shouldn’t depend on doing everything manually. Tell us what’s slowing yours down.',
+    ],
     route: '/what-we-do/growth',
     line: 'Building systems and technology that scale the brand long after the campaign ends.',
     intro: [
@@ -210,6 +250,7 @@ export const PILLARS: Pillar[] = [
     services: [
       {
         name: 'Website & E-commerce Development',
+        image: 'web-editorial',
         link: '/web-development-dubai',
         body: [
           'Your website should do more than look good. It should communicate value, build confidence and make the next step effortless.',
@@ -218,6 +259,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'CRM & Customer Management Systems',
+        image: 'tech-isometric-2',
         link: '/web-development-dubai',
         body: [
           'Opportunities shouldn’t disappear in scattered conversations, forgotten follow-ups or disconnected spreadsheets.',
@@ -226,6 +268,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'AI Agents & AI Automation',
+        image: 'tech-isometric-1',
         link: '/web-development-dubai',
         body: [
           'Your team shouldn’t spend its best hours repeating work that technology can handle.',
@@ -234,6 +277,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Custom Software & Business Tools',
+        image: 'web-wireframes',
         link: '/web-development-dubai',
         body: [
           'When off-the-shelf tools don’t fit the way your business works, we build solutions around the way it actually operates.',
@@ -242,6 +286,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'SEO & AI Search Optimisation',
+        image: 'web-portfolio',
         body: [
           'Being online isn’t enough if the right people can’t find you.',
           'We improve your digital visibility through search engine optimisation, Answer Engine Optimisation and Generative Engine Optimisation, helping your business become easier to discover across traditional search and emerging AI-powered search experiences.',
@@ -249,6 +294,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: 'Project Management & Workflow Systems',
+        image: 'design-grid',
         body: [
           'A growing business needs more than people working hard. It needs people working together.',
           'We help structure workflows, responsibilities, approvals and project visibility so that work moves with greater clarity and control.',
@@ -285,7 +331,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     heroTitle: 'Media Production',
     heading: 'Cinematic Visuals That Tell Powerful Stories',
     intro:
-      'HekayaHaus is a premium media production company in Dubai delivering campaigns, commercials, drone & FPV, photography, 360 experiences, and advertising content that captivates audiences and elevates brands.',
+      'HekayaHaus is a premium media production company in Dubai delivering campaigns, commercials, drone & FPV, photography, 360 experiences, and advertising content people actually stop for.',
     ticker: ['Campaigns', 'Commercials', 'Drone & FPV', 'Cinematography', 'Photography', 'Broadcasting', '360 Mapping'],
     metaTitle: 'Media Production Company Dubai | HekayaHaus',
     metaDescription:
@@ -345,7 +391,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     heroTitle: 'Performance & Digital Marketing',
     heading: 'Make every impression work harder',
     intro:
-      'We build and manage paid advertising campaigns across relevant digital platforms, using audience targeting, creative testing, optimisation and performance analysis — and connect digital channels into one consistent customer journey.',
+      'We build and manage paid advertising campaigns across relevant digital platforms, using audience targeting, creative testing, optimisation and performance analysis — and connect digital channels into one consistent path from first look to purchase.',
     ticker: ['Performance marketing', 'Meta Ads', 'Google Ads', 'TikTok Ads', 'YouTube Ads', 'Digital marketing'],
     metaTitle: 'Performance & Digital Marketing Agency Dubai | HekayaHaus',
     metaDescription:
@@ -356,7 +402,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { title: 'Paid Advertising Campaigns', body: 'Meta Ads, Google Ads, TikTok Ads and YouTube Ads with precise targeting and optimization.' },
       { title: 'Creative Testing', body: 'Testing hooks, formats and messages so budget follows what actually works.' },
       { title: 'Full-Funnel Strategy', body: 'Campaigns that move people from discovering your brand to engaging, trusting and choosing it.' },
-      { title: 'Digital Marketing', body: 'Connecting digital channels, creative content and marketing strategy into a consistent customer journey.' },
+      { title: 'Digital Marketing', body: 'Connecting digital channels, creative content and marketing strategy into one consistent path from first look to purchase.' },
       { title: 'Email & Automation Marketing', body: 'Nurturing campaigns and marketing automation sequences.' },
       { title: 'Performance Analytics', body: 'Detailed reporting with insights and recommendations for what comes next.' },
     ],
@@ -370,7 +416,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     pillar: 'marketing',
     name: 'Graphic Design & Branding',
     heroTitle: 'Graphic Design & Branding',
-    heading: 'Identity, elevated — plus CGI, VFX and motion',
+    heading: 'Identity, plus CGI, VFX and motion',
     intro:
       'Brand identities, visual systems and graphic design that give your business a distinct place in the market — alongside our CGI, VFX and motion graphics studio for advertising, real estate and entertainment.',
     ticker: ['Graphic designing', 'Branding', 'Motion graphics', 'CGI', '3D animation', 'Stage designing'],
@@ -384,16 +430,16 @@ export const SERVICE_PAGES: ServicePage[] = [
       { title: 'Graphic Design & Key Art', body: 'From a single visual to a complete campaign identity.' },
       { title: 'Motion Graphics', body: 'Dynamic animated explainers, logos, and kinetic typography.' },
       { title: 'CGI (Computer Generated Imagery)', body: 'Fully computer-created scenes and environments.' },
-      { title: 'Visual Effects (VFX)', body: 'Seamless integration of digital effects into live-action footage.' },
+      { title: 'Visual Effects (VFX)', body: 'Digital effects integrated invisibly into live-action footage.' },
       { title: '3D Product Animation', body: 'Realistic 3D product visualizations for marketing.' },
-      { title: 'Fake Out Of Home (FOOH) Campaigns', body: 'Viral illusion-based outdoor advertising.' },
+      { title: 'Fake Out Of Home (FOOH) Campaigns', body: 'CGI-led outdoor concepts for social: architecture and products doing the impossible, made to be shared.' },
       { title: 'Billboard & Large Format 3D Design', body: 'Eye-catching 3D billboard creatives and animations.' },
     ],
     faqs: [
       { q: 'What is the difference between CGI and VFX?', a: 'CGI creates fully computer-generated scenes. VFX adds digital effects to real footage. We excel in both.' },
       { q: 'Do you design billboards and large-format advertising in Dubai?', a: 'Yes. We provide complete billboard design, 3D rendering, printing coordination, and strategic placement.' },
       { q: 'How long does a CGI or VFX project take?', a: 'Simple motion graphics take 1–2 weeks. Complex VFX or 3D animation projects take 4–10 weeks.' },
-      { q: 'What is FOOH (Fake Out Of Home) advertising?', a: 'It is a trending digital technique that creates viral illusions in public spaces using CGI and video.' },
+      { q: 'What is FOOH (Fake Out Of Home) advertising?', a: 'It is a digital technique that places CGI objects and events into real city footage, so a campaign spreads on social as if it happened on the street.' },
     ],
   },
   {
@@ -438,7 +484,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     gallery: ['web-editorial', 'web-landing', 'web-portfolio', 'web-wireframes'],
     capabilities: [
       { title: 'Custom Website Development', body: 'Fast, SEO-optimized, and conversion-focused websites.' },
-      { title: 'E-commerce Solutions', body: 'Online stores with seamless payment gateway integration.' },
+      { title: 'E-commerce Solutions', body: 'Online stores with payment gateway integration.' },
       { title: 'Custom CRM Systems', body: 'Tailored sales, project, and client management platforms.' },
       { title: 'AI Agents & Automation', body: 'Smart automation, conversational AI agents, and custom model integrations.' },
       { title: 'Mobile App Development', body: 'Native iOS and Android applications.' },
@@ -479,7 +525,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     faqs: [
       { q: 'What types of events do you organize in Dubai?', a: 'Corporate events, product launches, weddings, brand activations, exhibitions, and large-scale parties.' },
       { q: 'Do you handle full stage design and production?', a: 'Yes, from 3D concept design to physical construction, lighting, sound, and live streaming.' },
-      { q: 'Can you manage hybrid and virtual events?', a: 'Absolutely. We create seamless hybrid experiences with professional multi-camera production.' },
+      { q: 'Can you manage hybrid and virtual events?', a: 'Absolutely. We create hybrid experiences with professional multi-camera production.' },
       { q: 'How early should we book event production services?', a: 'We recommend booking 2–6 months in advance for large events in Dubai.' },
     ],
   },

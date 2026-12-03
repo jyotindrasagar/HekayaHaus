@@ -60,6 +60,3 @@ export function getCapabilities(): Capabilities {
   };
   return cached;
 }
-
-export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

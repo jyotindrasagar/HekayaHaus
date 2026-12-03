@@ -20,10 +20,10 @@ export function allRoutes(): RouteMeta[] {
   return [
     {
       path: '/',
-      title: 'HekayaHaus — Beyond Seen. Into Felt. | Fastest Growing Creative Media Marketing Haus, UAE',
+      title: 'HekayaHaus — Beyond Seen. Into Felt. | House of Creative Stories, Dubai',
       description:
-        'HekayaHaus is a creative media, marketing and technology haus in Dubai. Marketing, Performance and Growth under one roof — trusted by 200+ brands across the UAE, India and beyond.',
-      image: img('portrait-lightbulb-duo'),
+        'Every image starts upside down. HekayaHaus is a house of creative stories in Dubai — film, campaigns, brand, social, PR, websites, CRM and AI. 200+ client and brand collaborations, 180M+ views for clients.',
+      image: img('auto-mercedes-dubai-2'),
       priority: 1,
     },
     {

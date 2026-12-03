@@ -113,8 +113,8 @@ export function ApplicationForm({ defaultPosition = '' }: { defaultPosition?: st
   if (status === 'sent') {
     return (
       <div className="form-done" ref={statusRef} tabIndex={-1} role="status">
-        <p className="eyebrow">Application received</p>
-        <h3 className="display-m">Thank you for applying.</h3>
+        <p className="scene">Application received</p>
+        <h3 className="h3">Thank you for applying.</h3>
         <p>We appreciate the time you took to apply. Our team will review your application and contact you if there’s a suitable opportunity.</p>
       </div>
     );
